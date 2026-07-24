@@ -1,0 +1,31 @@
+version: 0.0.8
+type: plugin
+author: medtronic
+name: excel_rows_to_markdown
+label:
+  en_US: Excel Rows to Markdown
+  zh_Hans: Excel 每行转 Markdown
+description:
+  en_US: Convert every non-empty Excel row into an independent Markdown file.
+  zh_Hans: 将 Excel 中的每个非空数据行转换为独立 Markdown 文件。
+icon: icon.svg
+resource:
+  memory: 268435456
+permission:
+  tool:
+    enabled: true
+plugins:
+  tools:
+    - provider/excel_rows_to_markdown.yaml
+meta:
+  version: 0.0.2
+  minimum_dify_version: 1.6.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-07-22T00:00:00.000000000+08:00
+privacy: PRIVACY.md

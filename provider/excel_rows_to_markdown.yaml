@@ -1,0 +1,17 @@
+identity:
+  author: medtronic
+  name: excel_rows_to_markdown
+  label:
+    en_US: Excel Rows to Markdown
+    zh_Hans: Excel 每行转 Markdown
+  description:
+    en_US: Convert Excel rows into Markdown files.
+    zh_Hans: 将 Excel 数据行转换为 Markdown 文件。
+  icon: icon.svg
+  tags:
+    - productivity
+tools:
+  - tools/excel_rows_to_markdown_files.yaml
+extra:
+  python:
+    source: provider/excel_rows_to_markdown.py

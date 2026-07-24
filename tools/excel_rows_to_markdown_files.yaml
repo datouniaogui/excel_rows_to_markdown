@@ -1,0 +1,66 @@
+identity:
+  name: excel_rows_to_markdown_files
+  author: medtronic
+  label:
+    en_US: Excel Rows to Markdown Files
+    zh_Hans: Excel 每行转 Markdown 文件
+description:
+  human:
+    en_US: Convert each non-empty Excel row into an independent Markdown file.
+    zh_Hans: 将 Excel 的每个非空数据行转换为独立 Markdown 文件。
+  llm: Convert an uploaded xlsx workbook into independent Markdown files.
+parameters:
+  - name: excel_file
+    type: file
+    required: true
+    form: llm
+    label:
+      en_US: Excel file
+      zh_Hans: Excel 文件
+    human_description:
+      en_US: An uploaded .xlsx workbook.
+      zh_Hans: 上传的 .xlsx 工作簿。
+    llm_description: The uploaded xlsx workbook.
+  - name: header_level
+    type: number
+    required: true
+    default: 2
+    min: 1
+    max: 2
+    form: llm
+    label:
+      en_US: Header level
+      zh_Hans: 表头层级
+    human_description:
+      en_US: 1 for a single-row header or 2 for a two-row header.
+      zh_Hans: 1 表示单级表头，2 表示两级表头。
+    llm_description: Header level, either 1 or 2.
+  - name: sheet_names
+    type: string
+    required: false
+    default: ""
+    form: llm
+    label:
+      en_US: Sheet names
+      zh_Hans: 工作表名称
+    human_description:
+      en_US: Comma-separated sheet names. Empty means all sheets.
+      zh_Hans: 英文逗号分隔；为空时处理全部工作表。
+    llm_description: Optional comma-separated sheet names.
+  - name: filename_column_count
+    type: number
+    required: false
+    default: 2
+    min: 1
+    max: 20
+    form: llm
+    label:
+      en_US: Filename column count
+      zh_Hans: 文件名取值列数
+    human_description:
+      en_US: Use the first N columns in each row to build the Markdown filename. Defaults to 2.
+      zh_Hans: 使用每行前 N 列构建 Markdown 文件名，默认取前 2 列。
+    llm_description: Number of leading Excel columns used to build each Markdown filename.
+extra:
+  python:
+    source: tools/excel_rows_to_markdown_files.py
